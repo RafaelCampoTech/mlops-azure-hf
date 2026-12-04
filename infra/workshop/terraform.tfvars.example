@@ -1,0 +1,3 @@
+location    = "eastus"
+project     = "mlops"
+alert_email = "you@example.com"
