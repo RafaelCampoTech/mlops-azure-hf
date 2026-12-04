@@ -13,7 +13,7 @@ variable "location" {
 variable "tags" {
   type        = map(string)
   description = "Tags applied to every resource in the group."
-  default     = {"Environment" = "workshop","Project" = "MLOps"}
+  default     = { "Environment" = "workshop", "Project" = "MLOps" }
 }
 
 variable "monthly_budget" {

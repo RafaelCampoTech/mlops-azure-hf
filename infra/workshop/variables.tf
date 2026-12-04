@@ -14,18 +14,12 @@ variable "alert_email" {
   description = "Email address that receives budget alerts."
 }
 
-# Remaining inputs stay on the base module defaults. Uncomment to override.
-# variable "tags" {
-#   type        = map(string)
-#   description = "Tags applied to every resource in the group."
-# }
-#
-# variable "monthly_budget" {
-#   type        = number
-#   description = "Monthly budget in USD for the resource group."
-# }
-#
-# variable "budget_start_date" {
-#   type        = string
-#   description = "First day of the budget period, in ISO 8601 format."
-# }
+variable "storage_prefix" {
+  type        = string
+  description = "Prefix for the storage account name."
+}
+
+variable "security_prefix" {
+  type        = string
+  description = "Prefix for the security account name."
+}

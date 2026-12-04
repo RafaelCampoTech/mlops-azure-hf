@@ -2,6 +2,8 @@
 # Resource group: the container for all workshop resources.
 # Deleting it removes everything inside.
 
+data "azurerm_client_config" "current" {}
+
 resource "azurerm_resource_group" "this" {
   name     = "rg-${var.name}"
   location = var.location
