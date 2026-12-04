@@ -54,17 +54,8 @@ module "ml_workspace" {
   depends_on = [module.monitoring]
 }
 
-module "containers" {
-  source = "../modules/6_containers"
-
-  location            = var.location
-  resource_group_name = module.base.resource_group_name
+module "qdrant" {
+  source = "../modules/6_qdrant"
 
   depends_on = [module.ml_workspace]
-}
-
-module "qdrant" {
-  source = "../modules/7_qdrant"
-
-  depends_on = [module.containers]
 }
