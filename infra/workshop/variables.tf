@@ -23,3 +23,13 @@ variable "security_prefix" {
   type        = string
   description = "Prefix for the security account name."
 }
+
+variable "github_owner" {
+  type        = string
+  description = "GitHub owner."
+}
+
+variable "github_repo" {
+  type        = string
+  description = "GitHub repository."
+}

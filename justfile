@@ -46,6 +46,10 @@ apply-ml-workspace:
 apply-qdrant:
     terraform -chdir={{workshop}} apply -target=module.qdrant
 
+# 7. GitHub Actions federated identity and Azure role assignment
+apply-github:
+    terraform -chdir={{workshop}} apply -target=module.github
+
 # Destroy a single module. Example: just destroy-module module.qdrant
 destroy-module target:
     terraform -chdir={{workshop}} destroy -target={{target}}
