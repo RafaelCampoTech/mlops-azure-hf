@@ -54,21 +54,14 @@ module "ml_workspace" {
   depends_on = [module.monitoring]
 }
 
-module "qdrant" {
-  source = "../modules/6_qdrant"
-
-  depends_on = [module.ml_workspace]
-}
-
-
 data "azurerm_client_config" "current" {}
 
 module "github" {
-  source = "../modules/7_github"
+  source = "../modules/6_github"
 
   github_owner      = var.github_owner
   github_repo       = var.github_repo
   app_name          = "gh-mlops-${var.github_owner}"
   resource_group_id = module.base.resource_group_id
-  depends_on        = [module.base]
+  depends_on        = [module.ml_workspace]
 }

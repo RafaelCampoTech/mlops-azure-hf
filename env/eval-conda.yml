@@ -1,0 +1,14 @@
+name: sentiment-eval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - azure-ai-ml
+      - numpy
+      - pandas
+      - pyyaml
+      - scikit-learn
+      - torch
+      - transformers

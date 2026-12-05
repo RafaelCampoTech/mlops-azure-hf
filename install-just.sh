@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 install_dir="${JUST_INSTALL_DIR:-$HOME/.local/bin}"
 
 already_installed() {
@@ -10,10 +11,7 @@ already_installed() {
 install_from_official_script() {
   mkdir -p "$install_dir"
   curl -fsSL https://just.systems/install.sh | bash -s -- --to "$install_dir"
-  if ! command -v just >/dev/null 2>&1; then
-    echo "just was installed to $install_dir. Add it to PATH, for example:"
-    echo "  export PATH=\"$install_dir:\$PATH\""
-  fi
+  export PATH="$install_dir:$PATH"
 }
 
 install_macos() {
@@ -101,4 +99,4 @@ else
 fi
 
 echo "Running workshop setup (just install)..."
-just install
+just --justfile "$root_dir/justfile" install

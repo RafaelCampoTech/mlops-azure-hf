@@ -1,6 +1,6 @@
 variable "github_owner" { type = string }
-variable "github_repo"  { type = string }
-variable "app_name"     { type = string }
+variable "github_repo" { type = string }
+variable "app_name" { type = string }
 variable "resource_group_id" { type = string }
 
 variable "branch" {
