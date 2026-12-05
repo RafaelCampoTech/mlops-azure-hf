@@ -8,7 +8,7 @@ az ml environment create --file env/eval.yml \
   --resource-group rg-mlops-taller \
   --workspace-name mlw-mlops-taller
 
-az ml environment show --name sentiment-eval --version 1 \
+az ml environment show --name sentiment-eval --version 2 \
   --resource-group rg-mlops-taller \
   --workspace-name mlw-mlops-taller \
   --output table

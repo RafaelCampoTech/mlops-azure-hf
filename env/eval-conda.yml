@@ -10,5 +10,7 @@ dependencies:
       - pandas
       - pyyaml
       - scikit-learn
+      - sentencepiece
+      - tiktoken
       - torch
       - transformers
