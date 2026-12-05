@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import yaml
 from sklearn.metrics import f1_score, recall_score
-from transformers import pipeline
+from transformers import AutoTokenizer, pipeline
 
 CONFIG = yaml.safe_load((Path(__file__).with_name("evals.yml")).read_text())
 THRESHOLDS = CONFIG["thresholds"]
@@ -57,7 +57,10 @@ def normalize_label(label):
 
 
 def evaluate(model, data):
-    classifier = pipeline("text-classification", model=model)
+    # XLM-RoBERTa ships sentencepiece.bpe.model. The fast tokenizer tries to
+    # parse that binary file as tiktoken and fails.
+    tokenizer = AutoTokenizer.from_pretrained(model, use_fast=False)
+    classifier = pipeline("text-classification", model=model, tokenizer=tokenizer)
     predictions = []
     latencies = []
     for text in data["text"]:

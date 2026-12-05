@@ -8,7 +8,7 @@ command: >-
   --baseline-model ${{inputs.baseline}}
   --data data/eval/eval.csv
   --output-dir ${{outputs.results}}
-environment: azureml:sentiment-eval:2
+environment: azureml:sentiment-eval:3
 compute: azureml:cpu-taller
 inputs:
   candidate:
