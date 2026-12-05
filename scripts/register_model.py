@@ -19,13 +19,23 @@ def parse_args():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--model-name", required=True)
     parser.add_argument("--model-version", required=True)
+    parser.add_argument(
+        "--local-dir",
+        required=True,
+        help="Directory used only for this model download.",
+    )
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     model_path = Path(
-        snapshot_download(repo_id=args.repo_id, revision=args.revision)
+        snapshot_download(
+            repo_id=args.repo_id,
+            revision=args.revision,
+            local_dir=args.local_dir,
+            ignore_patterns=["tf_model.h5", "onnx/*", "rust_model.ot", "flax_model.msgpack"],
+        )
     )
 
     config = json.loads((model_path / "config.json").read_text())

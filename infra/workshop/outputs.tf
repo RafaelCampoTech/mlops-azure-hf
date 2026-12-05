@@ -22,3 +22,18 @@ output "github_repository" {
   description = "GitHub repository in owner/name format."
   value       = "${var.github_owner}/${var.github_repo}"
 }
+
+output "workspace_name" {
+  description = "Azure ML workspace name."
+  value       = module.ml_workspace.workspace_name
+}
+
+output "workspace_id" {
+  description = "Azure ML workspace ID."
+  value       = module.ml_workspace.workspace_id
+}
+
+output "compute_name" {
+  description = "CPU compute cluster name."
+  value       = module.ml_workspace.compute_name
+}

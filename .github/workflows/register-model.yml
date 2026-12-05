@@ -48,3 +48,4 @@ jobs:
           --revision "${{ inputs.revision }}"
           --model-name "${{ inputs.model_name }}"
           --model-version "${{ inputs.model_version }}"
+          --local-dir "models/${{ inputs.model_version }}"

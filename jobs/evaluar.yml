@@ -4,17 +4,19 @@ display_name: sentiment-model-evaluation
 code: ..
 command: >-
   python evals/eval.py
-  --model ${{inputs.model}}
-  --baseline-model ${{inputs.baseline_model}}
+  --model ${{inputs.candidate}}
+  --baseline-model ${{inputs.baseline}}
   --data data/eval/eval.csv
   --output-dir ${{outputs.results}}
 environment: azureml:sentiment-eval:1
 compute: azureml:cpu-taller
 inputs:
-  model:
+  candidate:
     type: custom_model
-  baseline_model:
+    path: azureml:sentimiento-local:2
+  baseline:
     type: custom_model
+    path: azureml:sentimiento-local:1
 outputs:
   results:
     type: uri_folder

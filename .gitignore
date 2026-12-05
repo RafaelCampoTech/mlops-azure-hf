@@ -1,3 +1,7 @@
+# Local Python environments and downloaded model weights
+.venv/
+models/
+
 # Local .terraform directories
 .terraform/
 
