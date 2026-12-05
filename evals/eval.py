@@ -114,6 +114,15 @@ def main():
     )
     (output_dir / "gate.json").write_text(json.dumps(decision, indent=2))
 
+    summary = {
+        "approved": decision["approved"],
+        "reasons": decision["reasons"],
+        "f1_macro": candidate["f1_macro"],
+        "recall_by_class": candidate["recall_by_class"],
+        "latency_p95_ms": latency_p95_ms,
+    }
+    print(json.dumps(summary, indent=2), flush=True)
+
     if not decision["approved"]:
         raise SystemExit(1)
 
