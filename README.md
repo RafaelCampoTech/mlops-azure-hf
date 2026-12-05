@@ -171,16 +171,14 @@ Estos valores identifican la aplicación, pero no son contraseñas. La autentica
 
 Los modelos de la lista son los que cada grupo puede comparar:
 
-| Modelo | Idioma | Revisión a usar | Nota |
+| Modelo | Idioma |  Nota |
 |---|---|---|---|
-| `lxyuan/distilbert-base-multilingual-cased-sentiments-student` | Multilingüe, incluye español | `{{REVISION_MODELO_1}}` | Ligero |
-| `cardiffnlp/twitter-xlm-roberta-base-sentiment` | Multilingüe, incluye español | `{{REVISION_MODELO_2}}` | Más grande, entrenado en tweets |
-| `cardiffnlp/twitter-roberta-base-sentiment-latest` | Solo inglés | `{{REVISION_MODELO_3}}` | Control: sirve para observar cómo falla fuera de idioma |
+| `lxyuan/distilbert-base-multilingual-cased-sentiments-student` | Multilingüe, incluye español |   Ligero |
+| `cardiffnlp/twitter-xlm-roberta-base-sentiment` | Multilingüe, incluye español |  Más grande, entrenado en tweets |
+| `cardiffnlp/twitter-roberta-base-sentiment-latest` | Solo inglés | Control: sirve para observar cómo falla fuera de idioma |
 
-El instructor debe reemplazar estos tres marcadores antes de publicar el
-taller. Usa siempre la revisión indicada; no elijas otra. Un nombre de modelo
-puede cambiar de comportamiento entre revisiones: en algunos modelos, las
-etiquetas pasaron de `LABEL_0` a nombres legibles. El registro rechaza cualquier
+
+Tengan en cuenta que, el registro rechaza cualquier
 modelo cuyas etiquetas no sean exactamente `negative`, `neutral` y `positive`.
 
 Ejecuta el workflow:
